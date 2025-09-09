@@ -4,9 +4,11 @@ import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.CheckMenuItem;
 import javafx.scene.control.Menu;
 import javafx.scene.control.MenuBar;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.RadioMenuItem;
 import javafx.scene.control.SeparatorMenuItem;
 import javafx.scene.control.TextArea;
@@ -112,7 +114,25 @@ public class Exemple_Menus extends Application {
 	}
 
 	private Menu creerMenuAide() {
-		return null;
+		Menu menuAide = new Menu("Aide");
+		
+		MenuItem menuAPropos = new MenuItem("A propos");
+		
+		menuAPropos.setOnAction(new EventHandler<ActionEvent>() {
+			
+			@Override
+			public void handle(ActionEvent e) {
+				Alert aPropos = new Alert(Alert.AlertType.INFORMATION);
+				aPropos.setTitle("A propos");
+				aPropos.setHeaderText("Laboratoire 3");
+				aPropos.setContentText("Démonstration du laboratoire 3 avec des menus et dialogues");
+				aPropos.showAndWait();
+			}
+		});
+		
+		menuAide.getItems().add(menuAPropos);
+		
+		return menuAide;
 	}
 
 	private MenuBar creerMenuBar() {
@@ -125,7 +145,7 @@ public class Exemple_Menus extends Application {
 		// Menu Aide
 		Menu menuAide = creerMenuAide();
 
-		barreMenu.getMenus().addAll(menuAffichage);
+		barreMenu.getMenus().addAll(menuAffichage, menuAide);
 		return barreMenu;
 	}
 
