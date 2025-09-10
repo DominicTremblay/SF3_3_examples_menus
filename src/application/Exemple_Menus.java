@@ -15,6 +15,7 @@ import javafx.scene.control.RadioMenuItem;
 import javafx.scene.control.SeparatorMenuItem;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
@@ -182,6 +183,9 @@ public class Exemple_Menus extends Application {
 
 		// MenuItem pour afficher les informations de l'application
 		MenuItem menuAPropos = new MenuItem("A propos");
+		
+		// Ajouter touche de raccourci rapide
+		menuAPropos.setAccelerator(KeyCombination.keyCombination("CTRL+Shift+A"));
 
 		// Gestionnaire d'événement pour afficher le dialogue d'information
 		menuAPropos.setOnAction(new EventHandler<ActionEvent>() {
@@ -277,8 +281,6 @@ public class Exemple_Menus extends Application {
 		 */
 		@Override
 		public void handle(ActionEvent e) {
-			// Debug : affichage de la source de l'événement
-			System.out.println(e.getSource());
 
 			// Recherche du RadioMenuItem dans le tableau pour identifier l'index
 			for (int i = 0; i < policeMnuItems.length; i++) {
